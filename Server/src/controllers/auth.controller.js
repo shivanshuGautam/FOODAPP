@@ -1,0 +1,39 @@
+import User from "../models/user.model.js";
+
+export const RegisterUser = async (req, res, next) => {
+  try {
+    const { fullName, email, password, phone, gender, dob } = req.body;
+
+    if (!fullName || !email || !password || !phone || !gender || !dob) {
+      const error = new Error("All fields required");
+      error.statusCode = 400;
+      return next(error);
+    }
+
+    const existingUser = await User.findOne({ email });
+
+    if (existingUser) {
+      const error = new Error("Email already registered");
+      error.statusCode = 409;
+      return next(error);
+    }
+
+    const newUser = await User.create({
+      fullName,
+      email,
+      password,
+      phone,
+      gender,
+      dob,
+    });
+
+    res.status(201).json({
+      success: true,
+      message: "User created successfully",
+      data: newUser,
+    });
+  } catch (error) {
+    console.log(error.message);
+    next(error);
+  }
+};
