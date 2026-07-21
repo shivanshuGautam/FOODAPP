@@ -4,7 +4,7 @@ import AuthRouter from "./src/routes/auth.routes.js";
 import connectDB from "./src/config/dbconnection.config.js";
 const app = express();
 
-const PORT = 5000;
+
 
 dotenv.config();
 
@@ -29,9 +29,9 @@ app.use((err, req, res, next) => {
     message: ErrMessage,
   });
 });
-
+const PORT = 5000;
 app.listen(PORT, async() => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log("Server is running on port" , PORT);
   await connectDB();
 });
 
