@@ -19,6 +19,7 @@ export const RegisterUser = async (req, res, next) => {
       return next(error);
     }
 
+    const SALT = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, 10);
     const newUser = await User.create({
       fullName,
@@ -38,4 +39,32 @@ export const RegisterUser = async (req, res, next) => {
     console.log(error.message);
     next(error);
   }
+};
+
+// login user
+
+export const loginuser = async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      const error = new Error("All field required");
+      error.statusCode = 400;
+      return next(error);
+    }
+
+    
+    const existingUser = await User.findOne({ email });
+    if (!existingUser) {
+      const error = new Error("Email not registred");
+      error.statusCode = 404;
+      return next(error);
+    }
+
+    const existingUser  = await User.find({email});
+    if(!existingUser){
+      const error = new Error("Email not registred");
+      error.statusCode = 
+    }
+  } catch {}
 };
