@@ -53,18 +53,11 @@ export const loginuser = async (req, res, next) => {
       return next(error);
     }
 
-    
     const existingUser = await User.findOne({ email });
     if (!existingUser) {
       const error = new Error("Email not registred");
       error.statusCode = 404;
       return next(error);
-    }
-
-    const existingUser  = await User.find({email});
-    if(!existingUser){
-      const error = new Error("Email not registred");
-      error.statusCode = 
     }
   } catch {}
 };
